@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdullah Saleem | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --dark: #1a1a2e;
+      --light: #eee;
+      --text: #333;
+      --glass: rgba(255, 255, 255, 0.1);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    
+    /* Animated background particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+    
+    /* Header */
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .hero-content {
+      color: white;
+      max-width: 800px;
+      padding: 2rem;
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #fff, #f093fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    
+    .hero-content .subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    
+    .hero-content .description {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      margin-bottom: 3rem;
+    }
+    
+    @keyframes glow {
+      from { text-shadow: 0 0 20px rgba(240, 147, 251, 0.5); }
+      to { text-shadow: 0 0 30px rgba(240, 147, 251, 0.8); }
+    }
+    
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      z-index: 1000;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    nav:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    nav a:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    /* CTA Button */
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(45deg, var(--accent), var(--primary));
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(240, 147, 251, 0.6);
+    }
+    
+    /* Sections */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 3rem;
+      margin: 2rem 0;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.8s ease-out;
+    }
+    
+    .section-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+    }
+    
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .skill-card {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+    
+    .skill-card:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    }
+    
+    .skill-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .project-card {
+      background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(102, 126, 234, 0.1));
+      padding: 2rem;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(240, 147, 251, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .project-card:hover::before {
+      left: 100%;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(240, 147, 251, 0.3);
+    }
+    
+    .project-card h3 {
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .contact-card {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(240, 147, 251, 0.2));
+    }
+    
+    .contact-card a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .contact-card a:hover {
+      color: var(--accent);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-content .subtitle {
+        font-size: 1.2rem;
+      }
+      
+      nav {
+        top: 1rem;
+        right: 1rem;
+        padding: 0.5rem 1rem;
+      }
+      
+      nav a {
+        margin: 0 0.5rem;
+        font-size: 0.9rem;
+      }
+      
+      .section-card {
+        padding: 2rem;
+      }
+      
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Scroll animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="particles"></div>
+  
+  <header>
+    <div class="hero-content">
+      <h1>Abdullah Saleem</h1>
+      <p class="subtitle">Software Engineering Student | Future Data Scientist</p>
+      <p class="description">Passionate about coding, data science, and building innovative solutions that solve real-world problems. Currently mastering Python, SQL, and machine learning technologies.</p>
+      <a href="#about" class="cta-button">Explore My Work</a>
+    </div>
+  </header>
+  
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  
+  <section id="about">
+    <div class="section-card fade-in">
+      <h2>About Me</h2>
+      <p>Hi! I'm Abdullah, a passionate Software Engineering student at NTU with a keen interest in data science and innovative technology solutions. My journey in programming began with a curiosity to understand how technology can transform the way we solve problems and analyze data.</p>
+      <br>
+      <p>Currently, I'm diving deep into data science, mastering Python for analytics, and working on SQL-based projects that involve real-world data manipulation and insights. I believe in the power of code to create meaningful impact, whether it's through automation, data visualization, or building user-friendly applications.</p>
+      <br>
+      <p>When I'm not coding, you'll find me exploring new technologies, working on personal projects, or analyzing interesting datasets to uncover hidden patterns and insights.</p>
+    </div>
+  </section>
+  
+  <section id="skills">
+    <div class="section-card fade-in">
+      <h2>Skills & Technologies</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Programming Languages</h3>
+          <p>Python, C++, C#, JavaScript, SQL</p>
+        </div>
+        <div class="skill-card">
+          <h3>Frontend Development</h3>
+          <p>HTML, CSS, JavaScript, React, Next.js</p>
+        </div>
+        <div class="skill-card">
+          <h3>Data Science & Analytics</h3>
+          <p>Pandas, Seaborn, Matplotlib, SQL Analytics</p>
+        </div>
+        <div class="skill-card">
+          <h3>Tools & Frameworks</h3>
+          <p>Git, Firebase, Visual Studio, Database Management</p>
+        </div>
+        <div class="skill-card">
+          <h3>Currently Learning</h3>
+          <p>Machine Learning, Advanced Data Science, Big Data Technologies</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="projects">
+    <div class="section-card fade-in">
+      <h2>Featured Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Sales Tracker App (SQL)</h3>
+          <p>Comprehensive SQL project featuring real-world queries to analyze sales performance, customer behavior, revenue trends, and business insights. Demonstrates advanced SQL techniques and data analysis skills.</p>
+        </div>
+        <div class="project-card">
+          <h3>Pharmacy Inventory System (C#)</h3>
+          <p>Full-featured desktop application built with C# for managing medicine inventory, tracking sales, and generating reports. Includes user authentication and real-time inventory updates.</p>
+        </div>
+        <div class="project-card">
+          <h3>Pizza Management System</h3>
+          <p>Modern web application for handling pizza orders with an intuitive interface. Built using HTML, CSS, JavaScript, and Next.js with responsive design and smooth user experience.</p>
+        </div>
+        <div class="project-card">
+          <h3>Amazon Clone</h3>
+          <p>Pixel-perfect recreation of Amazon's landing page using pure HTML and CSS. Demonstrates advanced CSS techniques, responsive design, and attention to detail.</p>
+        </div>
+        <div class="project-card">
+          <h3>Student Performance Tracker</h3>
+          <p>Data science project using Pandas to analyze student grades, identify performance patterns, and generate insights. Includes statistical analysis and data visualization components.</p>
+        </div>
+        <div class="project-card">
+          <h3>Weather Dashboard</h3>
+          <p>Interactive data visualization project using Matplotlib and Seaborn to display weather patterns, trends, and forecasts with beautiful, informative charts and graphs.</p>
+        </div>
+        <div class="project-card">
+          <h3>Reminder App</h3>
+          <p>Python-based desktop application for scheduling and managing reminders with notification system. Features include recurring reminders and customizable alert settings.</p>
+        </div>
+        <div class="project-card">
+          <h3>PDF Tool App</h3>
+          <p>Automation tool built with Python for merging, watermarking, and manipulating PDF files. Streamlines document processing tasks with an intuitive interface.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="contact">
+    <div class="section-card fade-in">
+      <h2>Let's Connect</h2>
+      <p style="text-align: center; margin-bottom: 2rem;">Ready to collaborate on exciting projects or discuss opportunities? I'd love to hear from you!</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>📧 Email</h3>
+          <a href="mailto:mabdullahsaleem810@gmail.com">mabdullahsaleem810@gmail.com</a>
+        </div>
+        <div class="contact-card">
+          <h3>📱 Phone</h3>
+          <a href="tel:03019120475">0301-9120475</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <footer>
+    <p>&copy; 2025 Abdullah Saleem. All rights reserved. | Crafted with passion and code ✨</p>
+  </footer>
+  
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particles = document.querySelector('.particles');
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 6 + 's';
+        particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        particles.appendChild(particle);
+      }
+    }
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      });
+    });
+    
+    // Scroll animations
+    function handleScrollAnimations() {
+      const elements = document.querySelectorAll('.fade-in');
+      elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          element.classList.add('visible');
+        }
+      });
+    }
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      createParticles();
+      handleScrollAnimations();
+    });
+    
+    window.addEventListener('scroll', handleScrollAnimations);
+    
+    // Add interactive hover effects
+    document.querySelectorAll('.project-card, .skill-card, .contact-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-10px) scale(1.02)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+  </script>
+</body>
+</html>
